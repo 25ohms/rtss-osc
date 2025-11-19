@@ -1,4 +1,5 @@
 import sys
+
 import sounddevice as sd
 
 
@@ -26,4 +27,3 @@ def find_device_by_name(name_substring, is_input=True):
     raise RuntimeError(
         f"Could not find {'input' if is_input else 'output'} device matching: '{name_substring}'"
     )
-

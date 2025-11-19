@@ -1,7 +1,9 @@
-import numpy as np
 import queue
 import threading
-from pythonosc.udp_client import SimpleUDPClient
+
+import numpy as np
+
+from rtss_osc.io.osc_sender import SimpleOscClient
 
 try:
     import torch
@@ -27,7 +29,7 @@ class ProcessingWorker:
 
     def __init__(
         self,
-        osc: SimpleUDPClient,
+        osc: SimpleOscClient,
         stem_labels,
         model,
         model_device,
@@ -36,6 +38,7 @@ class ProcessingWorker:
         queue_len: int = 8,
         verbose: bool = False,
         model_rate: int = 44100,
+        result_callback=None,
     ):
         self.osc = osc
         self.stem_labels = stem_labels
@@ -49,6 +52,7 @@ class ProcessingWorker:
         self.stop_event = threading.Event()
         self.thread = threading.Thread(target=self._worker, daemon=True)
         self.gains = np.array([1.0, 0.7, 0.4, 0.2], dtype=np.float32)
+        self.result_callback = result_callback
 
     def start(self):
         self.thread.start()
@@ -72,6 +76,12 @@ class ProcessingWorker:
                 continue
 
             stems_np = self._compute_stems(block)
+            if self.result_callback:
+                try:
+                    self.result_callback(stems_np)
+                except Exception as exc:  # pragma: no cover - best effort
+                    if self.verbose:
+                        print(f"Result callback error: {exc}")
             self._emit(stems_np)
             self.queue.task_done()
 

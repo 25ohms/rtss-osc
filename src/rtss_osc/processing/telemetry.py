@@ -1,3 +1,5 @@
+"""Periodic CPU and memory telemetry reporting."""
+
 import psutil
 import threading
 import time

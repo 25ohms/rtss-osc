@@ -1,0 +1,32 @@
+# TORCH (MPS compatible on macOS Apple Silicon)
+torch==2.9.1
+torchaudio==2.9.1
+
+# HS-TasNet
+HS-TasNet>=0.2.29
+
+# Scientific stack (Apple Silicon compatible with PyTorch)
+numpy>=1.23,<1.27
+scipy>=1.10,<1.13
+
+# Audio processing
+sounddevice>=0.4.6
+soundfile>=0.12
+soxr>=0.3
+
+# Librosa (safe version, will run without numba if needed)
+librosa>=0.10,<0.11
+
+# Utilities
+psutil>=5.9
+tqdm>=4.60
+pyyaml>=6.0
+requests>=2.28
+typing_extensions>=4.10
+safetensors>=0.4
+
+# For demo UI and spectrograms
+matplotlib>=3.7,<3.10
+
+# Optional helpers
+einops>=0.6
